@@ -1,0 +1,76 @@
+@startuml
+title Off-Road Vehicle Configurator - Abstract Factory
+skinparam style strictuml
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "Segoe UI"
+left to right direction
+
+' --- Interfaces ---
+interface AdventureFactory {
+  + createEngine(): Engine
+  + createTire(): Tire
+  + createSuspension(): Suspension
+  + createAccessoryPack(): AccessoryPack
+}
+
+interface Engine
+interface Tire
+interface Suspension
+interface AccessoryPack
+
+' --- Concrete Factories ---
+class DesertAdventureFactory
+class MountainExpeditionFactory
+class UrbanExplorerFactory
+
+DesertAdventureFactory -up-|> AdventureFactory
+MountainExpeditionFactory -up-|> AdventureFactory
+UrbanExplorerFactory -up-|> AdventureFactory
+
+' --- Client and Vehicle ---
+class AdventureConfigurator
+class Vehicle {
+  - engine: Engine
+  - tire: Tire
+  - suspension: Suspension
+  - accessoryPack: AccessoryPack
+}
+
+AdventureConfigurator ..> AdventureFactory : uses
+AdventureConfigurator --> Vehicle : assembles
+Vehicle o-- Engine
+Vehicle o-- Tire
+Vehicle o-- Suspension
+Vehicle o-- AccessoryPack
+
+' --- Concrete Products (Desert example) ---
+class DesertEngine
+class DesertTire
+class DesertSuspension
+class DesertAccessoryPack
+
+DesertEngine -up-|> Engine
+DesertTire -up-|> Tire
+DesertSuspension -up-|> Suspension
+DesertAccessoryPack -up-|> AccessoryPack
+
+' Optional: uncomment for full version with all families
+ class MountainEngine
+ class MountainTire
+ class MountainSuspension
+ class MountainAccessoryPack
+ MountainEngine -up-|> Engine
+ MountainTire -up-|> Tire
+ MountainSuspension -up-|> Suspension
+ MountainAccessoryPack -up-|> AccessoryPack
+
+ class UrbanEngine
+ class UrbanTire
+ class UrbanSuspension
+ class UrbanAccessoryPack
+ UrbanEngine -up-|> Engine
+ UrbanTire -up-|> Tire
+ UrbanSuspension -up-|> Suspension
+ UrbanAccessoryPack -up-|> AccessoryPack
+
+@enduml
